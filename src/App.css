@@ -78,6 +78,7 @@ section{
 
 section.hero{
   display: grid;
+  align-items: center;
 }
 
 div.hero-img img{
@@ -91,7 +92,36 @@ div.hero-img{
 }
 
 section.hero div:first-child{
-  margin-top: 4rem;
+  margin: 2.5rem 0;
+}
+
+section.hero div:first-child > p{
+  color: #6f8057;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+section.hero h1{
+  max-width: 650px;
+  margin: 0 auto 1.25rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+section.hero button.call-to-action.visit{
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(46, 74, 28, 0.22);
+}
+
+section.hero button.call-to-action.visit a{
+  border-radius: 999px;
+  padding: 12px 22px;
 }
 
 
@@ -100,10 +130,23 @@ section.hero div:first-child{
   
 
 
-  header nav ul li:hover a{
-  background-color: unset;
-  color: unset;
-}
+  header nav ul{
+    gap: 4px;
+  }
+
+  header nav ul li a{
+    padding: 0.65rem 0.85rem;
+    background: none;
+    transition: transform 180ms ease, color 180ms ease, text-shadow 180ms ease;
+  }
+
+  header nav ul li:hover a,
+  header nav ul li a:focus-visible{
+    background: none;
+    color: #2E4A1C;
+    transform: translateY(-3px) scale(1.12);
+    text-shadow: 0 3px 8px rgba(46, 74, 28, 0.35);
+  }
   #mobile-nav-close{
     display: none;
   }
@@ -128,6 +171,9 @@ section.hero div:first-child{
 
 header nav.noshow{
    transform: translateX(0);
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
 }
 
   #nav-icon{
@@ -156,10 +202,34 @@ header{
   grid-template-columns: 35% 50%;
   gap: 10%;
   justify-content: center;
+  align-items: center;
+  padding: 48px 32px 64px;
   }
   
   section.hero div:first-child{
-    margin: 8rem 1rem;
+    margin: 0 1rem;
+  }
+
+  section.hero div:first-child > p,
+  section.hero h1{
+    text-align: left;
+  }
+
+  section.hero h1{
+    margin-left: 0;
+  }
+
+  section.hero button.call-to-action.visit{
+    margin: 1.5rem 0 0;
+  }
+
+  div.hero-img img{
+    display: block;
+    margin: 0 auto;
+    max-height: 450px;
+    max-width: 100%;
+    height: 450px;
+    width: 750px;
   }
 
 .reasonGrid{
@@ -265,13 +335,13 @@ header{
 .reasonGrid h3::after{
   content: '';
   display: block;
-  width: 96px;
-  height: 6px;
-  margin: 12px auto 0;
+  width: 180px;
+  height: 10px;
+  margin: 16px auto 0;
   background:
-    linear-gradient(#2E4A1C, #2E4A1C) left center / 38px 1px no-repeat,
-    radial-gradient(circle, #2E4A1C 0 2px, transparent 2.5px) center / 6px 6px no-repeat,
-    linear-gradient(#2E4A1C, #2E4A1C) right center / 38px 1px no-repeat;
+    linear-gradient(#2E4A1C, #2E4A1C) left center / 72px 1.5px no-repeat,
+    radial-gradient(circle, #2E4A1C 0 3.5px, transparent 4px) center / 10px 10px no-repeat,
+    linear-gradient(#2E4A1C, #2E4A1C) right center / 72px 1.5px no-repeat;
 }
 
 .reasonGrid > div > p{
@@ -298,6 +368,20 @@ footer a{
   color: unset;
 }
 
+#footer-links ul li a{
+  display: inline-block;
+  background: none;
+  transition: transform 180ms ease, color 180ms ease, text-shadow 180ms ease;
+}
+
+#footer-links ul li a:hover,
+#footer-links ul li a:focus-visible{
+  background: none;
+  color: #2E4A1C;
+  transform: translateY(-3px) scale(1.12);
+  text-shadow: 0 3px 8px rgba(46, 74, 28, 0.35);
+}
+
 
 header img, footer img{
   max-width: 250px;
@@ -315,6 +399,23 @@ h5{
   font-size: .9rem;
   color: black;
   margin-top: .5rem;
+}
+
+.footer-heading{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-heading svg{
+  width: 20px;
+  height: 20px;
+  color: #2E4A1C;
+  flex-shrink: 0;
+}
+
+.footer-heading h5{
+  margin: 0;
 }
 
 /* display: flex;
@@ -337,10 +438,16 @@ nav{
   top: 0;
   z-index: 100;
   transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 350ms;
 }
 
 nav.noshow{
   transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 nav li a{
@@ -352,6 +459,56 @@ header > div:nth-child(2){
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+@media screen and (max-width: 849px) {
+  nav{
+    box-sizing: border-box;
+    width: min(78vw, 320px);
+    padding: 5.5rem 1.5rem 2rem;
+    box-shadow: -12px 0 32px rgba(20, 35, 12, 0.22);
+  }
+
+  #mobile-nav-close{
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(46, 74, 28, 0.25);
+    background: white;
+    border-radius: 50%;
+    color: #2E4A1C;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  nav ul{
+    width: 100%;
+    margin: 0;
+  }
+
+  nav ul li{
+    border-bottom: 1px solid rgba(46, 74, 28, 0.14);
+  }
+
+  nav ul li:last-child{
+    border-bottom: 0;
+  }
+
+  nav ul li a{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.15rem 0.25rem;
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+
+  nav ul li:hover a{
+    background: none;
+    color: #2E4A1C;
+  }
 }
 
 .review{
