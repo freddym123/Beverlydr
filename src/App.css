@@ -395,6 +395,10 @@ header img, footer img{
 
 }
 
+#footer-links ul li a{
+  font-size: 0.8rem;
+}
+
 h5{
   font-size: .9rem;
   color: black;
